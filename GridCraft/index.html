@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GridCraft - CSS Grid Builder</title>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <header class="app-header">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i data-lucide="grid-3x3"></i>
+        </div>
+        <div class="logo-text">
+          <h1 class="logo-title">GridCraft</h1>
+          <span class="logo-subtitle">Pro Builder</span>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <!-- Device Switcher -->
+        <div class="device-switcher">
+          <button id="device-mobile" class="device-btn" title="Mobile (< 640px)">
+            <i data-lucide="smartphone"></i>
+          </button>
+          <button id="device-tablet" class="device-btn" title="Tablet (640px - 1024px)">
+            <i data-lucide="tablet"></i>
+          </button>
+          <button id="device-desktop" class="device-btn active" title="Desktop (> 1024px)">
+            <i data-lucide="monitor"></i>
+          </button>
+        </div>
+        <div class="v-divider"></div>
+        <button id="reset-btn" class="btn-ghost">
+          <i data-lucide="refresh-cw"></i>
+          Reset
+        </button>
+        <div class="v-divider"></div>
+        <button id="copy-btn" class="btn-primary">
+          <i data-lucide="copy"></i>
+          <span id="copy-text">Copy Code</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Left Sidebar: Controls -->
+      <aside class="sidebar">
+        <div class="sidebar-scroll">
+          <!-- Grid Structure -->
+          <section>
+            <div class="section-header">
+              <h2 class="section-title">Structure</h2>
+              <div class="action-group">
+                <button id="merge-btn" class="btn-merge" title="Merge Selected Cells">
+                  <i data-lucide="combine"></i>
+                  Merge
+                </button>
+                <button id="clear-areas" class="btn-icon" title="Clear All Areas"><i data-lucide="trash-2"></i></button>
+                <button id="remove-col" class="btn-icon" title="Remove Column"><i data-lucide="minus"></i></button>
+                <button id="add-col" class="btn-icon" title="Add Column"><i data-lucide="plus"></i></button>
+              </div>
+            </div>
+            
+            <div class="control-group">
+              <div class="control-item">
+                <div class="control-label-row">
+                  <span class="control-label">Columns (<span id="col-count">3</span>)</span>
+                </div>
+                <div id="columns-container" class="track-container"></div>
+              </div>
+
+              <div class="control-item">
+                <div class="control-label-row">
+                  <span class="control-label">Rows (<span id="row-count">2</span>)</span>
+                  <div class="action-group">
+                    <button id="remove-row" class="btn-icon" title="Remove Row"><i data-lucide="minus"></i></button>
+                    <button id="add-row" class="btn-icon" title="Add Row"><i data-lucide="plus"></i></button>
+                  </div>
+                </div>
+                <div id="rows-container" class="track-container"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Item Styles -->
+          <section>
+            <h2 class="section-title">Item Styles</h2>
+            <div class="control-group">
+              <div class="style-grid">
+                <div class="style-item">
+                  <label class="style-label">Background</label>
+                  <input type="color" id="item-bg" value="#e2e8f0" class="color-input" />
+                </div>
+                <div class="style-item">
+                  <label class="style-label">Border</label>
+                  <input type="color" id="item-border" value="#cbd5e1" class="color-input" />
+                </div>
+              </div>
+              <div class="control-item">
+                <div class="control-label-row">
+                  <label class="control-label">Padding</label>
+                  <span id="item-padding-val" class="control-value">20px</span>
+                </div>
+                <input type="range" id="item-padding" min="0" max="100" value="20" />
+              </div>
+              <div class="control-item">
+                <div class="control-label-row">
+                  <label class="control-label">Border Width</label>
+                  <span id="item-border-width-val" class="control-value">1px</span>
+                </div>
+                <input type="range" id="item-border-width" min="0" max="20" value="1" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Spacing -->
+          <section>
+            <h2 class="section-title">Spacing</h2>
+            <div class="control-group">
+              <div class="control-item">
+                <div class="control-label-row">
+                  <label class="control-label">Column Gap</label>
+                  <span id="col-gap-val" class="control-value">16px</span>
+                </div>
+                <input type="range" id="col-gap" min="0" max="100" value="16" />
+              </div>
+              <div class="control-item">
+                <div class="control-label-row">
+                  <label class="control-label">Row Gap</label>
+                  <span id="row-gap-val" class="control-value">16px</span>
+                </div>
+                <input type="range" id="row-gap" min="0" max="100" value="16" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Shortcuts -->
+          <section>
+            <div class="shortcut-card">
+              <h3 class="shortcut-title">Shortcuts</h3>
+              <div class="shortcut-list">
+                <div class="shortcut-item">
+                  <span class="shortcut-label">Add Col/Row</span>
+                  <span class="shortcut-key">Alt + C/R</span>
+                </div>
+                <div class="shortcut-item">
+                  <span class="shortcut-label">Copy Code</span>
+                  <span class="shortcut-key">Alt + S</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Center: Preview -->
+      <div class="preview-pane">
+        <div class="preview-container blueprint-bg">
+          <div id="grid-preview" class="grid-preview"></div>
+        </div>
+
+        <!-- Bottom: Code Output -->
+        <div class="output-pane">
+          <div class="output-header">
+            <div class="output-header-title">
+              <i data-lucide="code-2"></i>
+              <span class="output-header-text">Generated Assets</span>
+            </div>
+          </div>
+          <div class="output-content">
+            <div class="output-column">
+              <div class="output-column-label">CSS</div>
+              <div class="output-code-container">
+                <pre id="css-output" class="output-code"></pre>
+              </div>
+            </div>
+            <div class="output-column">
+              <div class="output-column-label">HTML</div>
+              <div class="output-code-container">
+                <pre id="html-output" class="output-code"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
